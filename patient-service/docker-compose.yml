@@ -56,6 +56,21 @@ services:
     networks:
       - common-network
 
+  analytics-service-app:
+    build:
+      context: ../analytics-service
+      dockerfile: Dockerfile
+    container_name: analytics-service
+    ports:
+      - "4002:4002"
+    environment:
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    depends_on:
+      - patient-service-app
+      - kafka
+    networks:
+      - common-network
+
   kafka:
     image: apache/kafka:4.4.0
     container_name: kafka

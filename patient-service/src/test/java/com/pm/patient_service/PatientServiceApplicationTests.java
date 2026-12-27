@@ -4,7 +4,9 @@ import com.pm.patientservice.PatientServiceApplication;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest(classes = PatientServiceApplication.class)
+@SpringBootTest(properties = {
+		"spring.kafka.listener.auto-startup=false"
+})
 class PatientServiceApplicationTests {
 
 	@Test
